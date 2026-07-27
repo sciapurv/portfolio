@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apurv Singh (Sci) — Electronics & Robotics Engineer portfolio showcasing embedded systems, PCB design, IoT, and hardware projects." />
+  <meta name="theme-color" content="#050816" />
+  <meta property="og:title" content="SCI APURV — Portfolio" />
+  <meta property="og:description" content="Electronics, robotics, embedded systems, and hardware projects." />
+  <meta property="og:type" content="website" />
+  <title>SCI APURV | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader__panel glass">
+      <div class="loader__logo">SCI</div>
+      <div class="loader__bar"><span></span></div>
+      <p id="loaderText">Booting portfolio…</p>
+    </div>
+  </div>
+
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor cursor--ring" id="cursorRing"></div>
+
+  <header class="topbar glass">
+    <a href="#home" class="brand">
+      <img src="assets/img/logo.svg" alt="SCI APURV logo" class="brand__logo" />
+      <span>SCI APURV</span>
+    </a>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--small" href="#contact">Hire Me</a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero__content">
+        <div class="eyebrow glass reveal">
+          <span class="dot"></span>
+          Available for internships, freelance hardware work, and product development
+        </div>
+        <h1 class="reveal">
+          Building <span class="accent">real hardware</span><br />
+          for the <span class="accent2">real world</span>.
+        </h1>
+        <p class="hero__lead reveal">
+          I'm <strong>Apurv Singh (Sci)</strong>, an electronics and robotics builder focused on embedded systems,
+          PCB design, IoT products, and prototype-to-product engineering.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="assets/resume-placeholder.pdf" class="btn btn--ghost" download>Download Resume</a>
+        </div>
+        <div class="hero__tags reveal">
+          <span>Embedded Systems</span>
+          <span>PCB Design</span>
+          <span>BLE / Wi‑Fi</span>
+          <span>Robotics</span>
+          <span>CAD & Prototyping</span>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="glass visual-card">
+          <div class="visual-card__top">
+            <span class="status"><i></i> Live Lab</span>
+            <span class="mono">STATIC / GITHUB PAGES</span>
+          </div>
+          <div class="visual-core">
+            <div class="chip chip--one"></div>
+            <div class="chip chip--two"></div>
+            <div class="chip chip--three"></div>
+            <div class="pcb-grid"></div>
+            <div class="scanline"></div>
+          </div>
+          <div class="visual-card__bottom">
+            <div>
+              <p class="label">Focus</p>
+              <p class="value">Hardware products</p>
+            </div>
+            <div>
+              <p class="label">Mode</p>
+              <p class="value">Fast deploy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats section">
+      <div class="stat glass reveal"><strong>4+</strong><span>Project types</span></div>
+      <div class="stat glass reveal"><strong>ESP32</strong><span>Core platform</span></div>
+      <div class="stat glass reveal"><strong>PCB</strong><span>Design + testing</span></div>
+      <div class="stat glass reveal"><strong>GitHub</strong><span>Free hosting</span></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section__header reveal">
+        <p class="kicker">About</p>
+        <h2>Focused on engineering that ships.</h2>
+      </div>
+      <div class="glass panel reveal">
+        <p>
+          I build complete hardware systems — from circuit ideas and PCB layout to firmware, mechanical fit, testing,
+          and final demo-ready prototypes. I care about discipline, reliability, and products that solve real problems.
+        </p>
+        <p>
+          This portfolio is designed to be clean, premium, and easy to update so you can share one link when applying
+          for internships, jobs, or collaborations.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section__header reveal">
+        <p class="kicker">Skills</p>
+        <h2>Tools and systems I work with.</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="glass skill-card reveal"><h3>Embedded</h3><p>ESP32, Arduino, Pico, sensor integration, firmware.</p></article>
+        <article class="glass skill-card reveal"><h3>Electronics</h3><p>PCB design, soldering, power, debugging, schematics.</p></article>
+        <article class="glass skill-card reveal"><h3>Wireless</h3><p>BLE, Wi‑Fi, IoT, device pairing, data transfer.</p></article>
+        <article class="glass skill-card reveal"><h3>CAD</h3><p>Fusion 360, enclosure planning, mechanical fit.</p></article>
+        <article class="glass skill-card reveal"><h3>Software</h3><p>C/C++, Python, Git, simple web interfaces.</p></article>
+        <article class="glass skill-card reveal"><h3>Testing</h3><p>Prototype validation, measurements, iteration.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section__header reveal">
+        <p class="kicker">Featured Projects</p>
+        <h2>Selected work with impact.</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="glass project-card reveal">
+          <div class="project-card__meta"><span>Embedded / BLE</span><span>01</span></div>
+          <h3>Smart BLE Scanner</h3>
+          <p>Compact wireless system for live presence detection and data forwarding over Wi‑Fi.</p>
+          <div class="project-card__tags"><span>ESP32-S3</span><span>BLE</span><span>Wi‑Fi</span></div>
+        </article>
+        <article class="glass project-card reveal">
+          <div class="project-card__meta"><span>Robotics</span><span>02</span></div>
+          <h3>Wireless Bionic Arm</h3>
+          <p>Servo-based prosthetic/robotic arm concept with wireless control and prototype testing.</p>
+          <div class="project-card__tags"><span>Arduino</span><span>Servos</span><span>Wireless</span></div>
+        </article>
+        <article class="glass project-card reveal">
+          <div class="project-card__meta"><span>Control Systems</span><span>03</span></div>
+          <h3>Joystick Control Interface</h3>
+          <p>Custom controller prototype for laptop/game input with tactile buttons and analog sticks.</p>
+          <div class="project-card__tags"><span>Pico</span><span>HID</span><span>Input</span></div>
+        </article>
+        <article class="glass project-card reveal">
+          <div class="project-card__meta"><span>Research / RF</span><span>04</span></div>
+          <h3>PCB Antenna Study</h3>
+          <p>Simulation and measurement workflow for antenna performance and enclosure interaction.</p>
+          <div class="project-card__tags"><span>CST</span><span>RF</span><span>PCB</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section__header reveal">
+        <p class="kicker">Experience</p>
+        <h2>Practical work, not just theory.</h2>
+      </div>
+      <div class="timeline glass reveal">
+        <div class="timeline__item">
+          <span class="timeline__date">Current</span>
+          <div>
+            <h3>Hardware / portfolio development</h3>
+            <p>Building a public engineering identity with projects, documentation, and deployable web presence.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__date">Recent</span>
+          <div>
+            <h3>Prototype work</h3>
+            <p>Embedded systems, PCB-related tasks, and iterative hardware testing across multiple project ideas.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__date">Future</span>
+          <div>
+            <h3>Internships & product roles</h3>
+            <p>Targeting electronics, embedded, robotics, and product development opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section__header reveal">
+        <p class="kicker">Contact</p>
+        <h2>One link is better than ten files.</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="glass contact-card reveal" href="mailto:your.email@example.com">
+          <span>Email</span>
+          <strong>your.email@example.com</strong>
+        </a>
+        <a class="glass contact-card reveal" href="https://github.com/" target="_blank" rel="noreferrer">
+          <span>GitHub</span>
+          <strong>Add your profile</strong>
+        </a>
+        <a class="glass contact-card reveal" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+          <span>LinkedIn</span>
+          <strong>Add your profile</strong>
+        </a>
+        <a class="glass contact-card reveal" href="assets/resume-placeholder.pdf" download>
+          <span>Resume</span>
+          <strong>Download PDF</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> SCI APURV. Built for GitHub Pages.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
