@@ -1,0 +1,22 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8FD7FF"/>
+      <stop offset="1" stop-color="#4D88FF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="9" y="9" width="110" height="110" rx="28" fill="#0D1016" stroke="url(#g)" stroke-width="2"/>
+  <rect x="24" y="24" width="80" height="80" rx="22" fill="#111622" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  <path d="M36 82L51 34H62L47 82H36Z" fill="url(#g)" filter="url(#glow)"/>
+  <path d="M56 94L76 34H87L67 94H56Z" fill="url(#g)" filter="url(#glow)" opacity="0.92"/>
+  <circle cx="91" cy="79" r="13" stroke="url(#g)" stroke-width="6"/>
+  <circle cx="91" cy="79" r="3.2" fill="#8FD7FF"/>
+  <path d="M30 46H18M30 64H16M30 82H20M98 46H110M98 64H112M98 82H108" stroke="rgba(143,215,255,0.9)" stroke-width="2" stroke-linecap="round"/>
+</svg>
