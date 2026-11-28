@@ -1,0 +1,292 @@
+/* APURV SINGH PORTFOLIO — V6 interaction and alignment layer
+   Adds precise layout fixes and pointer/scroll motion without replacing V5's visual system. */
+
+/* 1) Hero name: independent line boxes prevent the descenders and capitals from colliding. */
+.v5-hero h1 {
+  font-size: clamp(76px, 9.8vw, 126px);
+  line-height: .78;
+  letter-spacing: -.078em;
+  margin-bottom: 24px;
+  overflow: visible;
+}
+.v5-hero h1 .v6-name-line {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  line-height: .82;
+  padding: 0 .035em .055em 0;
+  color: var(--v5-navy);
+}
+.v5-hero h1 .v6-name-accent {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px var(--v5-core);
+  letter-spacing: -0.055em;
+}
+
+/* 2) Organisation cards: identical logo panels and aligned information areas. */
+.v5-role-grid { align-items: stretch; }
+.v5-company-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.v5-company-logo,
+.v5-company-monogram {
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  max-height: 220px;
+  flex: 0 0 220px;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow: hidden;
+}
+.v5-company-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(330px, 82%);
+  max-height: 145px;
+  object-fit: contain;
+}
+.v5-company-logo-beckkon img {
+  max-width: 250px;
+  max-height: 132px;
+  filter: none;
+}
+.v5-company-details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+}
+.v5-company-bottom { margin-top: auto; }
+
+/* 3) Approach: cursor-following light, gentle 3D tilt and layered card depth. */
+.v5-approach { --v6-section-x: 50%; --v6-section-y: 50%; }
+.v5-process-grid { perspective: 1200px; }
+.v5-process-card {
+  --v6-pointer-x: 50%;
+  --v6-pointer-y: 50%;
+  --v6-tilt-x: 0deg;
+  --v6-tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(240,244,248,.105);
+  border-radius: 17px;
+  background: rgba(240,244,248,.018);
+  transform-style: preserve-3d;
+  transition:
+    transform .48s cubic-bezier(.2,.75,.25,1),
+    background .38s ease,
+    border-color .38s ease,
+    box-shadow .42s ease;
+}
+.v5-process-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--v6-pointer-x) var(--v6-pointer-y), rgba(106,155,209,.22), transparent 68%);
+  content: '';
+  opacity: 0;
+  transition: opacity .38s ease;
+  pointer-events: none;
+}
+.v5-process-card > * { position: relative; z-index: 1; }
+.v5-process-card::after { z-index: 2; }
+.v5-process-card:hover,
+.v5-process-card.pointer-active:hover {
+  border-color: rgba(143,183,226,.38);
+  background: rgba(240,244,248,.055);
+  box-shadow: 0 22px 50px rgba(4,8,13,.22), inset 0 1px 0 rgba(240,244,248,.09);
+  transform: perspective(950px) rotateX(var(--v6-tilt-x)) rotateY(var(--v6-tilt-y)) translateY(-6px);
+}
+.v5-process-card:hover::before { opacity: 1; }
+.v5-process-card h3 { transition: color .3s ease, transform .35s ease; }
+.v5-process-card:hover h3 { color: #fff; transform: translateZ(10px); }
+.v5-process-card p { transition: color .3s ease; }
+.v5-process-card:hover p { color: #E2EAF3; }
+.v5-process-card > span { transition: color .3s ease, letter-spacing .3s ease; }
+.v5-process-card:hover > span { color: #B9D7F5; letter-spacing: .18em; }
+
+/* 4) Journey: scroll-progress rail, active milestone, layered pointer response. */
+.v5-timeline {
+  --v6-timeline-progress: 0%;
+  position: relative;
+  border-left: 0;
+  padding-left: 32px;
+}
+.v5-timeline::before,
+.v5-timeline::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  content: '';
+  pointer-events: none;
+}
+.v5-timeline::before {
+  bottom: 0;
+  background: rgba(51,101,170,.22);
+}
+.v5-timeline::after {
+  height: var(--v6-timeline-progress);
+  background: linear-gradient(180deg, #6A9BD1, #3365AA);
+  box-shadow: 0 0 12px rgba(51,101,170,.28);
+  transition: height .16s linear;
+}
+.v5-timeline-item {
+  --v6-pointer-x: 50%;
+  --v6-pointer-y: 50%;
+  --v6-tilt-x: 0deg;
+  --v6-tilt-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  overflow: visible; /* Keep the timeline node visible outside the glass milestone card. */
+  transform-style: preserve-3d;
+  transition:
+    transform .45s cubic-bezier(.2,.75,.25,1),
+    box-shadow .38s ease,
+    border-color .38s ease,
+    background .38s ease;
+}
+.v5-timeline-item::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--v6-pointer-x) var(--v6-pointer-y), rgba(106,155,209,.13), transparent 70%);
+  content: '';
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.v5-timeline-item > * { position: relative; z-index: 1; }
+.v5-timeline-item::before { z-index: 2; }
+.v5-timeline-item:hover,
+.v5-timeline-item.is-active {
+  border-color: rgba(51,101,170,.3);
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 17px 42px rgba(13,27,42,.075), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.v5-timeline-item:hover::after,
+.v5-timeline-item.is-active::after { opacity: 1; }
+.v5-timeline-item:hover { transform: translateX(5px); }
+.v5-timeline-item.is-active { transform: translateX(3px); }
+.v5-timeline-item.is-active::before {
+  border-color: var(--v5-core);
+  background: var(--v5-core);
+  box-shadow: 0 0 0 6px rgba(51,101,170,.13), 0 0 18px rgba(51,101,170,.30);
+  animation: v6-node-pulse 2.8s ease-in-out infinite;
+}
+.v5-timeline-item.is-active .v5-time { color: var(--v5-core); }
+.v5-timeline-body h3 { transition: color .3s ease, transform .35s ease; }
+.v5-timeline-item:hover .v5-timeline-body h3 { color: var(--v5-deep-atlantic); transform: translateX(2px); }
+
+/* 5) Capabilities: cursor spotlight, soft tilt and animated tags. */
+.v5-cap-grid { perspective: 1200px; }
+.v5-cap-card {
+  --v6-pointer-x: 50%;
+  --v6-pointer-y: 50%;
+  --v6-tilt-x: 0deg;
+  --v6-tilt-y: 0deg;
+  isolation: isolate;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform .48s cubic-bezier(.2,.75,.25,1),
+    box-shadow .4s ease,
+    border-color .35s ease,
+    background .35s ease;
+}
+.v5-cap-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--v6-pointer-x) var(--v6-pointer-y), rgba(106,155,209,.19), transparent 68%);
+  content: '';
+  opacity: 0;
+  transition: opacity .38s ease;
+  pointer-events: none;
+}
+.v5-cap-card > * { position: relative; z-index: 1; }
+.v5-cap-card:hover,
+.v5-cap-card.pointer-active:hover {
+  transform: perspective(950px) rotateX(var(--v6-tilt-x)) rotateY(var(--v6-tilt-y)) translateY(-7px);
+  border-color: rgba(51,101,170,.36);
+  box-shadow: 0 25px 52px rgba(13,27,42,.12), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.v5-cap-card:hover::before { opacity: 1; }
+.v5-cap-icon { transition: transform .45s cubic-bezier(.2,.75,.25,1), color .3s ease, background .3s ease; }
+.v5-cap-card:hover .v5-cap-icon { transform: translateY(-3px) rotate(-7deg) scale(1.07); color: var(--v5-brand); background: rgba(106,155,209,.10); }
+.v5-cap-card .v5-tags span { transition: transform .3s ease, border-color .3s ease, background .3s ease; }
+.v5-cap-card:hover .v5-tags span { transform: translateY(-2px); border-color: rgba(51,101,170,.32); background: rgba(51,101,170,.09); }
+
+/* Small rhythm improvements and a consistent focus treatment. */
+.v5-process-card:focus-within,
+.v5-cap-card:focus-within,
+.v5-timeline-item:focus-within { outline: 2px solid rgba(106,155,209,.75); outline-offset: 3px; }
+.v5-company-work .v5-company-logo-beckkon { background: var(--v5-navy); }
+.v5-company-logo-beckkon img { transform: scale(.9); }
+.v5-company-work:hover .v5-company-logo-beckkon img { transform: scale(.96); }
+
+@keyframes v6-node-pulse {
+  0%,100% { box-shadow: 0 0 0 5px rgba(51,101,170,.10), 0 0 0 rgba(51,101,170,0); }
+  50% { box-shadow: 0 0 0 8px rgba(51,101,170,.075), 0 0 17px rgba(51,101,170,.22); }
+}
+
+@media (max-width: 760px) {
+  .v5-hero h1 { font-size: clamp(68px, 17vw, 104px); line-height: 1; }
+  .v5-company-logo,
+  .v5-company-monogram { height: 190px; min-height: 190px; max-height: 190px; flex-basis: 190px; }
+  .v5-company-logo img { max-height: 126px; }
+  .v5-company-logo-beckkon img { max-height: 112px; }
+  .v5-process-card { transform: none; }
+  .v5-process-card:hover { transform: translateY(-3px); }
+  .v5-cap-card:hover { transform: translateY(-4px); }
+}
+@media (hover: none), (pointer: coarse) {
+  .v5-process-card::before,
+  .v5-cap-card::before,
+  .v5-timeline-item::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-process-card,
+  .v5-cap-card,
+  .v5-timeline-item,
+  .v5-cap-icon,
+  .v5-cap-card .v5-tags span { transition: none !important; animation: none !important; }
+  .v5-process-card:hover,
+  .v5-cap-card:hover,
+  .v5-timeline-item:hover,
+  .v5-timeline-item.is-active { transform: none !important; }
+}
+
+/* Page-level cursor light for the six-step process section. */
+.v5-approach { position: relative; overflow: hidden; }
+.v5-approach::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(640px circle at var(--v6-section-x) var(--v6-section-y), rgba(51,101,170,.17), transparent 70%);
+  content: '';
+  opacity: .78;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+.v5-approach > .v5-container { position: relative; z-index: 1; }
+.v5-timeline-item.pointer-active:hover {
+  transform: perspective(1100px) rotateX(var(--v6-tilt-x)) rotateY(var(--v6-tilt-y)) translateX(5px);
+}
+@media (max-width: 760px) {
+  .v5-approach::after { display: none; }
+}
+
+.v5-company-logo-beckkon { position: relative; isolation: isolate; }
+.v5-company-logo-beckkon::after { position:absolute; inset:14px; z-index:0; border:1px solid rgba(106,155,209,.18); border-radius:17px; content:''; pointer-events:none; }
+.v5-company-logo-beckkon img { position:relative; z-index:1; }
+
