@@ -1,0 +1,186 @@
+/* APURV SINGH PORTFOLIO — V7 precision timeline + site-wide pointer glow
+   Keeps the V6 design intact; this layer only corrects the Journey rail and
+   adds one quiet, continuous cursor-light treatment across the site. */
+
+/* Journey timeline: align the rail and marker centres on one exact x-axis. */
+.v5-timeline {
+  --v7-rail-center: 8px;
+  position: relative;
+  isolation: isolate;
+  padding-left: 32px;
+  border-left: 0;
+}
+
+.v5-timeline::before,
+.v5-timeline::after {
+  left: calc(var(--v7-rail-center) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.v5-timeline::before {
+  top: 0;
+  bottom: 0;
+  background: rgba(51, 101, 170, .22);
+}
+
+.v5-timeline::after {
+  top: 0;
+  bottom: auto;
+  height: var(--v6-timeline-progress);
+  background: linear-gradient(180deg, #6A9BD1 0%, #3365AA 100%);
+  box-shadow: 0 0 13px rgba(51, 101, 170, .26);
+  transition: height .18s linear;
+}
+
+.v5-timeline-item {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 19px 24px 22px;
+  margin: 0 0 16px;
+  overflow: visible;
+}
+
+/* The circle centre is exactly 8px from the rail's left edge:
+   item starts after 32px parent padding; marker starts at -32px. */
+.v5-timeline-item::before {
+  left: -32px;
+  top: 24px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  z-index: 20;
+  border: 2px solid var(--v5-core);
+  border-radius: 50%;
+  background: var(--v5-white);
+  transform: translateZ(1px);
+  box-shadow:
+    0 0 0 5px var(--v5-white),
+    0 0 0 6px rgba(51, 101, 170, .15);
+  content: '';
+  pointer-events: none;
+}
+
+/* The final item's old V5 rule set padding-bottom to zero, making the border
+   sit too close to its paragraph. Give every card, including the last, a
+   consistent comfortable bottom inset. */
+.v5-timeline-item:last-child {
+  padding-bottom: 28px;
+  margin-bottom: 0;
+}
+
+.v5-timeline-item.is-active::before {
+  border-color: var(--v5-core);
+  background: var(--v5-core);
+  box-shadow:
+    0 0 0 5px var(--v5-white),
+    0 0 0 6px rgba(51, 101, 170, .16),
+    0 0 17px rgba(51, 101, 170, .23);
+  animation: v7-timeline-node 2.8s ease-in-out infinite;
+}
+
+@keyframes v7-timeline-node {
+  0%, 100% {
+    box-shadow: 0 0 0 5px var(--v5-white), 0 0 0 6px rgba(51, 101, 170, .13), 0 0 8px rgba(51, 101, 170, .12);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--v5-white), 0 0 0 8px rgba(51, 101, 170, .09), 0 0 20px rgba(51, 101, 170, .27);
+  }
+}
+
+/* All-page cursor glow. A local pseudo-element is used on each large section
+   so the light is rendered above the section canvas but behind its content. */
+.v7-glow-target {
+  isolation: isolate;
+  --v7-glow-x: 50%;
+  --v7-glow-y: 50%;
+}
+
+.v7-glow-target:not(.v5-header) { position: relative; }
+
+.v7-glow-target::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    560px circle at var(--v7-glow-x) var(--v7-glow-y),
+    rgba(106, 155, 209, .19) 0%,
+    rgba(72, 126, 200, .095) 26%,
+    rgba(51, 101, 170, .035) 45%,
+    transparent 70%
+  );
+  content: '';
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.v7-glow-target.v7-pointer-in::before {
+  opacity: 1;
+}
+
+/* Small, tasteful depth response for large cards outside the three animated
+   focus sections. This is additive; V6 card-specific interactions remain. */
+.v5-project-card,
+.v5-company-card,
+.v5-story-quote,
+.v5-contact-card {
+  transition:
+    transform .55s cubic-bezier(.2, .75, .25, 1),
+    box-shadow .5s ease,
+    border-color .4s ease,
+    background .4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-project-card:hover,
+  .v5-company-card:hover,
+  .v5-story-quote:hover,
+  .v5-contact-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-timeline {
+    --v7-rail-center: 8px;
+    padding-left: 29px;
+  }
+  .v5-timeline::before,
+  .v5-timeline::after {
+    left: 7px;
+  }
+  .v5-timeline-item {
+    padding: 17px 17px 21px;
+    margin-bottom: 13px;
+  }
+  .v5-timeline-item::before {
+    left: -29px;
+    top: 23px;
+  }
+  .v5-timeline-item:last-child {
+    padding-bottom: 26px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .v7-glow-target::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v7-glow-target::before,
+  .v5-timeline-item::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .v5-project-card,
+  .v5-company-card,
+  .v5-story-quote,
+  .v5-contact-card {
+    transition: none !important;
+  }
+}
